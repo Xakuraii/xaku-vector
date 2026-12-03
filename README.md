@@ -1,327 +1,217 @@
-<p align="center">
-  <img src="public/XakuVector.svg" alt="XakuVector Logo" width="130" />
+<div align="center">
+
+<img src="public/XakuVector.svg" alt="XakuVector Logo" width="112" />
+
+# XakuVector
+
+**Open-source, 100% client-side image-to-SVG container & byte-budget optimizer**  
+*Strict KB budgeting · Dual WebP & PNG streams · Live split-stage comparison · Zero server uploads*
+
+<p>
+  <a href="package.json">
+    <img src="https://img.shields.io/badge/version-v2.0.0-52525b?style=flat-square" alt="Version v2.0.0" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License" />
+  </a>
+  <img src="https://img.shields.io/badge/runtime-100%25%20Client--Side-10b981?style=flat-square" alt="100% Client-Side" />
+  <img src="https://img.shields.io/badge/stack-React%2019%20%7C%20TypeScript%20%7C%20Vite%208%20%7C%20Tailwind%20v4-111827?style=flat-square" alt="Tech Stack" />
 </p>
 
-<h1 align="center">XakuVector</h1>
-
-<p align="center">
-  <strong>Fast, private, client-side raster image to SVG container and size budgeting optimizer.</strong>
-  <br />
-  Wrap PNG, WebP, and JPEG graphics into lightweight, production-ready SVG files with strict byte limits — 100% in your browser.
+<p>
+  <a href="#what-is-xakuvector">What is XakuVector?</a> •
+  <a href="#features">Features</a> •
+  <a href="#supported-formats">Supported Formats</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#getting-started">Getting Started</a> •
+  <a href="#deployment">Deployment</a> •
+  <a href="#privacy--technical-scope">Privacy</a>
 </p>
+
+</div>
 
 ---
 
-## Overview
+## What is XakuVector?
 
-**XakuVector** is a high-performance, open-source web application designed to package raster artwork (logos, graphics, photos, illustrations) into standard W3C Scalable Vector Graphics (`.svg`) files with precision file-size budgets.
+**XakuVector** is a fast, privacy-first web application built to package raster photos and graphics into standards-compliant W3C Scalable Vector Graphics (`.svg`) files while keeping full color, crisp visual quality, and a strictly controlled kilobyte size—all inside your browser.
 
-Designed for designers, developers, and content creators who need to meet strict upload limits (such as Discord bots, asset marketplaces, email templates, or embedded web containers), XakuVector iteratively computes the highest visual quality that stays strictly within your specified kilobyte budget.
+### Why I Built It
+`.svg` files are essential for modern applications—they need to look sharp while staying lightweight enough to load fast and pass strict upload limits. Yet converting a photo, logo, or artwork from PNG or JPEG into a usable `.svg` is surprisingly frustrating:
 
-> **100% Client-Side Privacy:** All image decoding, canvas operations, compression, and XML generation happen locally in your browser. No files, metadata, or telemetry are ever uploaded to any external server.
+- **Online converters ruin quality or strip colors:** Many web converters trace images into distorted shapes, muddy details, or black-and-white/monochrome silhouettes that lose the original look.
+- **AI tools produce huge files:** Asking AI to convert or recreate a PNG/JPG as an `.svg` can preserve decent visual quality, but the output file size often balloons far past application or platform upload limits.
 
----
+**XakuVector bridges that gap directly in your browser**—preserving your image's full color, transparency, and detail inside a valid `.svg` container while automatically optimizing it to fit under your exact kilobyte budget, with instant side-by-side previewing and zero server uploads.
 
-## How It Works: SVG Container vs. Vector Tracing
+### Built for Precision Size Control & Privacy
+- **Full color, zero distortion:** Keeps your original artwork, photos, gradients, and alpha transparency intact instead of mangling details with lossy auto-tracing.
+- **Target-driven optimization:** Pick a one-click preset (`< 50 KB` to `Max Quality`) or dial in any budget from **20 KB to 800 KB**, and XakuVector automatically computes the best-fitting raster encoding.
+- **Inspect before you export:** Compare the original image against the live generated `.svg` side-by-side with zoom, pan, transparency checkerboard backgrounds, real-time byte metrics, and a raw XML source inspector.
+- **Zero backend, zero tracking:** Every decode, canvas resize, WebP/PNG stream encode, and XML check runs 100% locally via native Browser Web APIs.
 
 > [!IMPORTANT]
-> **XakuVector is an SVG raster container and byte-size optimization engine, NOT an automated bezier vector curve tracer.**
+> **XakuVector is an SVG raster container and byte-size optimization engine—NOT an automated bezier vector curve tracer.**
 >
-> - **What it does:** It creates a valid, standalone W3C `<svg>` document containing an `<image>` element embedding an optimized raster stream (WebP or PNG) with native `viewBox` scaling and dimensions.
+> - **What it does:** Wraps an optimized raster stream (WebP or PNG) inside a valid, standalone W3C `<svg>` document with `<image>` and native `viewBox` scaling while preserving alpha transparency.
 > - **What it does NOT do:** It does not trace raster pixels into mathematical bezier paths or vector polygon nodes.
-> - **Why use this?** Many platforms, asset workflows, and frameworks require `.svg` file extensions or vector containers with strict maximum byte size budgets (e.g. `< 50 KB` or `< 300 KB`). XakuVector solves this instantly while preserving transparency.
 
 ---
 
 ## Features
 
-- **Strict File Size Budgeting:**
-  - One-click presets: `< 50 KB` (Compact / Micro SVG), `< 150 KB` (Ultra Small), `< 300 KB` (Recommended), `< 500 KB` (High Fidelity), and `Max Quality` (Unrestricted).
-  - Smooth 60fps fine-tune slider ranging from **20 KB up to 800 KB** with dynamic boundary warnings.
-- **100% Client-Side & Offline-Ready:** Zero server communication, zero tracking, zero accounts required. Works fully offline once loaded.
-- **Dual Raster Streams:**
-  - **WebP Stream:** Highest compression efficiency with full 8-bit alpha transparency. Downscales resolution automatically for micro-targets down to 20 KB.
-  - **PNG Stream:** Lossless standard embedding for maximum legacy viewer and editor compatibility.
-- **Live Comparison Workspace:**
-  - Interactive split view and SVG-only inspection mode.
-  - Multi-level and continuous zoom with mouse wheel and touch pinch-to-zoom.
-  - Free pan navigation via desktop right-click drag and mobile touch drag.
-  - Adaptive transparency checkerboard, solid dark, and solid light background modes.
-- **Real-Time File Telemetry:** Exact byte counts, original vs. generated size comparisons, reduction percentages, resolution scaling, and budget progress bars.
-- **Export & Code Inspection:** Instant file download, one-click clipboard copy (`Copy SVG Code`), and syntax-highlighted raw SVG XML source code inspector.
-- **Modern UI & Complete Dark/Light Mode:** Minimalist, accessible interface with system theme auto-detection and persistence.
-- **Fully Responsive:** Clean mobile experience with a dedicated, touch-friendly hamburger drawer navigation.
+- **Precision File-Size Budgeting:**
+  - One-click presets: `< 50 KB` (Compact / Min), `< 150 KB` (Ultra Small), `< 300 KB` (Recommended), `< 500 KB` (High Fidelity), and `Max Quality` (Unrestricted).
+  - Fine-tune budget slider from **20 KB to 800 KB** (in `5 KB` steps) with max-bound indicator and manual **Quality (`30–100%`) & Scale (`15–100%`)** override controls.
+- **Dual Raster Packaging Streams:**
+  - **WebP Stream:** High-efficiency lossy/alpha compression with bounded binary search across quality (`0.40–0.98`) and resolution scale (`0.10–0.95`).
+  - **PNG Stream:** Lossless raster embedding for universal viewer compatibility, optimized via bounded resolution scaling.
+- **Interactive Comparison Stage:**
+  - **Split**, **SVG Only**, and **Original** view modes.
+  - Smooth zoom (`0.25x` to `8.0x`) via toolbar controls, mouse wheel, or pinch gestures, plus free pan via mouse drag or touch drag.
+  - Transparency **Grid** (adaptive checkerboard), **Dark**, and **Light** preview backgrounds.
+- **Real-Time Telemetry & Export:**
+  - Live generated `.svg` byte count, original vs. output reduction percentage, encoded raster dimensions, budget progress bar, and target status.
+  - One-click **Download `.SVG`**, **Copy SVG Code**, **Re-optimize**, and a modal **SVG Source Inspector** with line counts and XML copy.
+- **Flexible Input & Theme Support:**
+  - Drag-and-drop, file browser picker, and global `Ctrl+V` clipboard image paste.
+  - Responsive layout with mobile drawer navigation and View Transitions–powered **Dark / Light** theme toggle persisted in `localStorage`.
 
 ---
 
 ## Supported Formats
 
-| Input Format | MIME Type                  | Transparency | Max Recommended Size |
-| :----------- | :------------------------- | :----------: | :------------------- |
-| **PNG**      | `image/png`                | Supported    | 25 MB                |
-| **WebP**     | `image/webp`               | Supported    | 25 MB                |
-| **JPEG**     | `image/jpeg`               | No Alpha     | 25 MB                |
-| **GIF**      | `image/gif`                | Supported    | 25 MB                |
-| **AVIF**     | `image/avif`               | Supported    | 25 MB                |
-| **BMP**      | `image/bmp`                | No Alpha     | 25 MB                |
-| **ICO**      | `image/x-icon`             | Supported    | 25 MB                |
-| **SVG**      | `image/svg+xml`            | Supported    | 25 MB                |
+| Input Format | MIME Type | Transparency | Max File Size |
+| :--- | :--- | :---: | :--- |
+| **PNG** | `image/png` | Supported | 25 MB |
+| **WebP** | `image/webp` | Supported | 25 MB |
+| **JPEG / JFIF** | `image/jpeg` | No Alpha | 25 MB |
+| **GIF** | `image/gif` | Supported | 25 MB |
+| **AVIF** | `image/avif` | Supported | 25 MB |
+| **BMP** | `image/bmp` | No Alpha | 25 MB |
+| **ICO** | `image/x-icon` / `image/vnd.microsoft.icon` | Supported | 25 MB |
+| **SVG** | `image/svg+xml` | Supported | 25 MB |
 
 ---
 
-## Getting Started (Local Development)
+## Architecture
+
+XakuVector runs a pure client-side pipeline with strict separation between file decoding, iterative byte-budget optimization, W3C XML generation, and reactive preview rendering:
+
+```mermaid
+flowchart LR
+    IN["Input Layer\n(UploadDropzone + Ctrl+V Clipboard)"]
+    VAL["Validation & Decode\n(file-validation + image-loader)"]
+    OPT["Size Optimizer\n(Canvas + Bounded Binary Search)"]
+    SVG["SVG XML Builder\n(svg-generator + DOMParser Check)"]
+    UI["Workspace UI\n(ComparisonWorkspace + FileMetrics + SvgCodeInspector)"]
+
+    IN --> VAL
+    VAL --> OPT
+    OPT --> SVG
+    SVG --> UI
+```
+
+### Technical Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **UI Framework** | React 19, TypeScript 6 |
+| **Build & Tooling** | Vite 8, ESLint 10, Prettier 3 |
+| **Styling & Icons** | Tailwind CSS v4, Lucide Icons (`lucide-react`) |
+| **Image & XML Engine** | HTML5 Canvas API, `TextEncoder`, `DOMParser`, Blob URLs |
+| **Testing** | Vitest 5, Testing Library (`@testing-library/react`), `jsdom` |
+
+---
+
+## Repository Structure
+
+```text
+xaku-vector/
+├── LICENSE                              # MIT License
+├── README.md                            # Project documentation
+├── index.html                           # HTML entry template & theme anti-flash script
+├── package.json                         # Dependencies & npm scripts
+├── vite.config.ts                       # Vite & Vitest configuration
+├── public/
+│   └── XakuVector.svg                   # Official XakuVector logo & favicon
+├── src/
+│   ├── main.tsx                         # Application entry point
+│   ├── index.css                        # Tailwind CSS v4 & custom range/checkerboard styles
+│   ├── app/
+│   │   └── App.tsx                      # Application shell & workspace orchestration
+│   ├── components/
+│   │   ├── layout/                      # AppHeader, AppFooter, AppLayout
+│   │   └── ui/                          # AnimatedThemeToggler, Badge, Button, Card, Modal
+│   ├── hooks/
+│   │   └── useTheme.ts                  # Dark/light theme state & localStorage persistence
+│   └── features/converter/
+│       ├── constants.ts                 # Supported MIME types, 25 MB limit & size presets
+│       ├── types.ts                     # TypeScript interfaces & conversion state types
+│       ├── components/                  # HeroSection, UploadDropzone, ConversionSettings,
+│       │                                # ComparisonWorkspace, ImagePreview, FileMetrics,
+│       │                                # OutputActions, SvgCodeInspector, SupportingSections
+│       ├── hooks/                       # useImageConverter, useClipboardPaste
+│       ├── services/                    # image-loader, size-optimizer, svg-generator
+│       └── utils/                       # file-validation, filename-utils, format-utils
+└── tests/                               # Vitest unit & component integration test suites
+```
+
+---
+
+## Getting Started
 
 ### Prerequisites
+- **Node.js:** `v18.0.0` or later (`v20+` LTS recommended)
+- **npm:** `v9.0.0` or later
 
-- **Node.js**: v18.0.0 or later (v20+ recommended)
-- **npm**: v9.0.0 or later
-
-### Installation
+### Local Setup
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/Xakuraii/xaku-vector.git
-
-# 2. Enter project directory
 cd xaku-vector
 
-# 3. Install dependencies
+# 2. Install dependencies
 npm install
 
-# 4. Start local development server
+# 3. Start local development server
 npm run dev
 ```
 
-Open your browser at `http://localhost:5173` to view the application.
+Open `http://localhost:5173` in your browser.
+
+### Available Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts the Vite development server with Hot Module Replacement |
+| `npm run build` | Runs TypeScript check (`tsc -b`) and builds production assets to `dist/` |
+| `npm run preview` | Serves the production `dist/` build locally for verification |
+| `npm test` | Executes the full Vitest unit & component test suite |
+| `npm run test:watch` | Runs Vitest in interactive watch mode |
+| `npm run lint` | Runs ESLint across all TypeScript and React files |
+| `npm run format` | Formats repository files using Prettier |
 
 ---
 
-## Available Scripts
+## Deployment
 
-| Command              | Description                                                                         |
-| :------------------- | :---------------------------------------------------------------------------------- |
-| `npm run dev`        | Starts the Vite development server with Hot Module Replacement (HMR)                |
-| `npm run build`      | Runs TypeScript check (`tsc -b`) and produces optimized production build in `dist/` |
-| `npm run preview`    | Locally serves and previews the production build from `dist/`                       |
-| `npm test`           | Executes the complete automated test suite with Vitest                              |
-| `npm run test:watch` | Runs Vitest in interactive watch mode for TDD                                       |
-| `npm run lint`       | Runs ESLint across all TypeScript and React source files                            |
-| `npm run format`     | Auto-formats the entire repository using Prettier                                   |
+Because **XakuVector** is a 100% static client-side application, `npm run build` outputs a standalone `dist/` directory that can be deployed to any static host:
+
+- **Vercel / Netlify / Cloudflare Pages:** Connect the repository, set build command to `npm run build`, and publish directory to `dist`.
+- **GitHub Pages:** Configure `base` in [vite.config.ts](vite.config.ts) if serving from a subpath and deploy the `dist/` artifact via GitHub Actions.
+- **Docker + Nginx:** Build with `node:20-alpine` (`npm ci && npm run build`) and copy `/app/dist` into `nginx:alpine`.
 
 ---
 
-## Deployment Guide
+## Privacy & Technical Scope
 
-Because XakuVector is a 100% static client-side application, it can be deployed to any static hosting provider for free in minutes.
-
-### 1. Deploy to Vercel (Recommended)
-
-#### Option A: Via Vercel Dashboard (One-Click Git)
-
-1. Fork or push this repository to your GitHub account.
-2. Go to the [Vercel Dashboard](https://vercel.com/dashboard) and click **Add New Project**.
-3. Import your `xaku-vector` repository.
-4. Framework Preset: **Vite** (auto-detected).
-5. Build Command: `npm run build`
-6. Output Directory: `dist`
-7. Click **Deploy**.
-
-#### Option B: Via Vercel CLI
-
-```bash
-npm install -g vercel
-vercel
-```
-
----
-
-### 2. Deploy to Netlify
-
-#### Option A: Via Netlify Dashboard
-
-1. Connect your GitHub repository on [Netlify](https://app.netlify.com/).
-2. Build command: `npm run build`
-3. Publish directory: `dist`
-4. Deploy!
-
-#### Option B: Drag and Drop
-
-Run `npm run build` locally, then drag the generated `dist` folder into the Netlify App upload box.
-
----
-
-### 3. Deploy to Cloudflare Pages
-
-1. Log in to the [Cloudflare Dashboard](https://dash.cloudflare.com/) and navigate to **Workers & Pages**.
-2. Select **Create application** > **Pages** > **Connect to Git**.
-3. Select your repository.
-4. Build settings:
-   - **Framework preset**: `Vite`
-   - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
-5. Click **Save and Deploy**.
-
----
-
-### 4. Deploy to GitHub Pages
-
-1. In `vite.config.ts`, set the base path if deploying under a subpath (e.g. `base: '/xaku-vector/'`).
-2. Add a simple GitHub Actions workflow (`.github/workflows/deploy.yml`):
-
-```yaml
-name: Deploy to GitHub Pages
-
-on:
-  push:
-    branches: [main]
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: 'pages'
-  cancel-in-progress: true
-
-jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: 'npm'
-      - name: Install dependencies
-        run: npm ci
-      - name: Build
-        run: npm run build
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: './dist'
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-```
-
----
-
-### 5. Deploy with Docker & Nginx
-
-Create a `Dockerfile` in the project root:
-
-```dockerfile
-# Build stage
-FROM node:20-alpine AS build
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN npm run build
-
-# Production stage
-FROM nginx:alpine
-COPY --from=build /app/dist /usr/share/nginx/html
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
-```
-
-Build and run:
-
-```bash
-docker build -t xaku-vector .
-docker run -p 8080:80 xaku-vector
-```
-
----
-
-## Architecture & Project Structure
-
-```text
-xaku-vector/
-├── public/
-│   └── XakuVector.svg           # Official XakuVector logo & favicon
-├── src/
-│   ├── app/
-│   │   └── App.tsx              # Application shell & state coordination
-│   ├── components/
-│   │   ├── layout/
-│   │   │   ├── AppHeader.tsx    # Responsive header with mobile hamburger drawer
-│   │   │   ├── AppFooter.tsx    # Modern footer with documentation & GitHub links
-│   │   │   └── AppLayout.tsx    # Page layout wrapper
-│   │   └── ui/
-│   │       ├── Badge.tsx        # UI status and preset pills
-│   │       ├── Button.tsx       # Accessible button with loading/variant states
-│   │       ├── Card.tsx         # Theme-aware card surface
-│   │       └── Modal.tsx        # Accessible dialog wrapper
-│   ├── features/
-│   │   └── converter/
-│   │       ├── components/
-│   │       │   ├── HeroSection.tsx          # Landing hero & call-to-actions
-│   │       │   ├── UploadDropzone.tsx       # Drag/drop, file browse & clipboard paste
-│   │       │   ├── ConversionSettings.tsx   # Budget presets, 20-800KB slider & format
-│   │       │   ├── ComparisonWorkspace.tsx  # Dual preview comparison stage
-│   │       │   ├── ImagePreview.tsx         # Canvas & SVG rendering preview
-│   │       │   ├── FileMetrics.tsx          # Real-time byte savings & metrics
-│   │       │   ├── SvgCodeInspector.tsx     # SVG XML source code inspector modal
-│   │       │   ├── OutputActions.tsx        # Download, copy & reprocess buttons
-│   │       │   └── SupportingSections.tsx   # How it works, About & FAQ
-│   │       ├── hooks/
-│   │       │   ├── useImageConverter.ts     # Core conversion state machine
-│   │       │   └── useClipboardPaste.ts     # Global Ctrl+V clipboard listener
-│   │       ├── services/
-│   │       │   ├── image-loader.ts          # Image decoding & blob cleanup
-│   │       │   ├── size-optimizer.ts        # Iterative binary search size optimizer
-│   │       │   └── svg-generator.ts         # W3C-compliant SVG XML markup generator
-│   │       ├── utils/
-│   │       │   ├── file-validation.ts       # Size & MIME type validation
-│   │       │   ├── filename-utils.ts        # XML sanitization & escaping
-│   │       │   └── format-utils.ts          # Byte formatting & math utilities
-│   │       ├── constants.ts                 # Size presets & default config
-│   │       └── types.ts                     # TypeScript interfaces & types
-│   ├── hooks/
-│   │   └── useTheme.ts          # Theme toggle (dark/light) & persistence
-│   ├── index.css                # Tailwind CSS v4 styling & slider thumb styles
-│   └── main.tsx                 # Application entry point
-├── tests/
-│   ├── components.test.tsx      # Integration tests for UI & conversion flow
-│   ├── file-validation.test.ts  # File validation unit tests
-│   ├── filename-utils.test.ts   # Filename & XML escaping tests
-│   ├── format-utils.test.ts     # Byte & dimension formatting tests
-│   ├── size-optimizer.test.ts   # Optimizer boundary & target tests
-│   ├── smoke.test.ts            # Environment sanity test
-│   ├── svg-generator.test.ts    # SVG generation & DOMParser XML tests
-│   └── useTheme.test.ts         # Theme switching & persistence tests
-├── index.html                   # HTML entry template
-├── package.json
-├── tsconfig.json
-└── vite.config.ts
-```
-
----
-
-## Author
-
-- **Xakuraii** — [@Xakuraii](https://github.com/Xakuraii)
+- **100% Client-Side Execution:** Image decoding, resizing, encoding, and SVG XML generation happen strictly within your browser session. No files, metadata, or telemetry ever leave your device.
+- **Standards-Compliant Output:** Generated `.svg` files include XML headers, escaped `<title>` and `<desc>` metadata, `viewBox` dimensions matching the original artwork, and validated markup.
 
 ---
 
 ## License
 
-This project is open-source and available under the [MIT License](LICENSE).
-Feel free to use, modify, and distribute it for personal or commercial projects.
-
----
-
-<p align="center">
-  If you find XakuVector useful, please consider giving it a star on <a href="https://github.com/Xakuraii/xaku-vector">GitHub</a>!
-</p>
+Released under the **[MIT License](LICENSE)** · Copyright © 2026 **Xakuraii**.

@@ -63,10 +63,10 @@ const AppHeaderComponent: React.FC<AppHeaderProps> = ({ targetKB }) => {
           <img
             src="/XakuVector.svg"
             alt="XakuVector Dragon Logo"
-            width={48}
-            height={48}
+            width={44}
+            height={44}
             decoding="async"
-            className="w-10 h-10 sm:w-12 sm:h-12 object-contain select-none shrink-0 transition-transform duration-300 group-hover:scale-105"
+            className="w-10 h-10 sm:w-11 sm:h-11 object-contain select-none shrink-0 transition-transform duration-300 group-hover:scale-105"
           />
 
           <div>
